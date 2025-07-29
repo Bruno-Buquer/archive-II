@@ -1,0 +1,71 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+  
+h1 {
+    text-align: center;
+    color: #d30404;
+    margin-bottom: 10px;
+  }
+  
+#button-filmes {
+    display: block;
+    margin: 0 auto 20px auto;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #d60404;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+  
+#button-filmes:hover {
+    background-color: #5a0303;
+}
+  
+#vitrine {
+    max-width: 800px;
+    margin: 0 auto;
+}
+  
+li {
+    margin-bottom: 5px;
+}
+  
+li > ul {
+    margin-top: 5px;
+    margin-left: 20px;
+}
+  
+hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 20px 0;
+}
+
+.filme-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards;
+}
+  
+@keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+}
