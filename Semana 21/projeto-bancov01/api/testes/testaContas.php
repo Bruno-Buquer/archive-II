@@ -1,48 +1,50 @@
 <?php
-  declare(strict_types=1);
-  require_once __DIR__ . '../../modelo/Conta.php';
+declare(strict_types=1);
 
-  $conta1 = new Conta();
-  $conta1->setTitular("João Pedro");
-  $conta1->setNumero(123);
-  $conta1->depositar(3000);
+require_once __DIR__ . '../../modelo/Conta.php';
 
-  $conta2 = new Conta();
-  $conta2->setTitular("Joaquim");
-  $conta2->setNumero(456);
-  $conta2->depositar(4000);
+$conta1 = new Conta(240);
+$conta1->getTitular()->setNome("Bruno");
+$conta1->getTitular()->setCpf("123.456.789-00");
+$conta1->getTitular()->setEmail("bruno@gmail.com");
+$conta1->deposita(3000);
 
-  $conta3 = new Conta();
-  $conta3->setTitular("Samara");
-  $conta3->setNumero(789);
-  $conta3->depositar(2500);
+$conta2 = new Conta(456);
+$conta2->getTitular()->setNome("Xablau");
+$conta2->getTitular()->setCpf("321.246.129-12");
+$conta2->getTitular()->setEmail("xablau@gmail.com");
+$conta2->deposita(4000);
 
-  if(!$conta1->sacar(3001))
-    echo "Salado insuficiente. Saldo atual: R\${$conta1->getSaldo()}<br/>";
-  else
-    echo "Saque efetuado com sucesso!<br/>";
 
-  $conta1->transferePara($conta3, 1500);
+$conta3 = new Conta(789);
+$conta3->getTitular()->setNome("Guimarães");
+$conta3->getTitular()->setCpf("265.878.260-83");
+$conta3->getTitular()->setEmail("guimaraes@gmail.com");
+$conta3->deposita(2500);
 
-  echo "Conta1: <br/>";
-  // echo "Número: {$conta1->numero}<br/>";
-  // echo "Titular: {$conta1->titular}<br/>";
-  // echo "Saldo: {$conta1->saldo}<br/>";
-  $conta1->exibeDados();
-  echo "<br/>";
+if (!$conta1->saca(3001))
+  echo "Saldo insuficiente. Saldo atual: R\${$conta1->getSaldo()}<br/>";
+else
+  echo "Saque efetuado com sucesso!<br/>";
 
-  echo "Conta2: <br/>";
-  // echo "Número: {$conta2->numero}<br/>";
-  // echo "Titular: {$conta2->titular}<br/>";
-  // echo "Saldo: {$conta2->saldo}<br/>";
-  $conta2->exibeDados();
-  echo "<br/>";
+$conta1->transferePara($conta3, 1500);
 
-  echo "Conta3: <br/>";
-  // echo "Número: {$conta3->numero}<br/>";
-  // echo "Titular: {$conta3->titular}<br/>";
-  // echo "Saldo: {$conta3->saldo}<br/>";
-  $conta3->exibeDados();
-  echo "<br/>";
+//$conta1->saldo = 8000;//não compila!
 
+echo "Conta 1:<br/>";
+$conta1->exibeDados();
+echo "<br/>";
+echo "Conta 2:<br/>";
+echo "Número: {$conta2->getNumero()}<br/>";
+echo "Titular: {$conta2->getTitular()->exibeDados()}<br/>";
+echo "Saldo: {$conta2->getSaldo()}<br/>";
+echo "<br/>";
+echo "Conta 3:<br/>";
+echo "Número: {$conta3->getNumero()}<br/>";
+echo "Titular:<br/>";
+echo "Nome: {$conta3->getTitular()->getNome()}<br/>";
+echo "CPF: {$conta3->getTitular()->getCpf()}<br/>";
+echo "E-mail: {$conta3->getTitular()->getEmail()}<br/>";
+echo "Saldo: {$conta3->getSaldo()}<br/>";
+echo "<br/>";
 ?>

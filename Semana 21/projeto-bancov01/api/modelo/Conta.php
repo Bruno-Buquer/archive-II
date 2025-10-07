@@ -1,52 +1,58 @@
 <?php
-  class Conta {
-    private int $numero;
-    private string $titular;
-    private float $saldo = 0;
+require_once __DIR__ . '/Cliente.php';
 
-    public function getNumero():int {
-      return $this->numero;
-    }
+class Conta{
+  private int $numero;
+  private Cliente $titular;
+  private float $saldo = 0;
 
-    public function setNumero(int $numero):void {
-      if(!$numero>0) return; //early return
-      $this->numero = $numero;
+  public function __construct(int $numero){
+    if($numero <= 0){
+      echo "Número inválido para conta";
+      die("Aplicação será encerrada");
     }
-
-    public function getTitular():string {
-      return $this->titular;
-    }
-
-    public function setTitular(string $titular):void {
-      if(strlen($titular)<3) return; //early return
-      $this->titular = $titular;
-    }
-
-    public function getSaldo():float {
-      return $this->saldo;
-    }
-
-    public function sacar(float $valor):bool {
-      if($valor <= 0 || $valor > $this->saldo) return false;
-      $this->saldo -= $valor;
-      return true;
-    }
-
-    public function depositar(float $valor):bool {
-      if($valor <= 0) return false;
-      $this->saldo += $valor;
-      return true;
-    }
-
-    public function transferePara(Conta $contaDestino, float $valor):bool{
-      if($this->sacar($valor)) return $contaDestino->depositar($valor);
-      return false;
-    }
-
-    public function exibeDados():void{
-      echo "Número: {$this->numero}</br>";
-      echo "Titular: {$this->titular}</br>";
-      echo "Saldo: {$this->saldo}</br>";
-    }
+    $this->titular = new Cliente();
+    $this->numero = $numero;
   }
+
+  public function getNumero():int {
+    return $this->numero;
+  }
+
+  public function getTitular():Cliente {
+    return $this->titular;
+  }
+
+  public function getSaldo():float {
+    return $this->saldo;
+  }
+
+  public function saca(float $valor):bool {
+    if ($valor <= 0 || $valor > $this->saldo)
+      return false;
+    $this->saldo -= $valor;
+    return true;
+  }
+
+  public function deposita(float $valor):bool {
+    if ($valor <= 0)
+      return false;
+    $this->saldo += $valor;
+    return true;
+  }
+
+  public function transferePara(Conta $contaDestino, float $valor):bool {
+    if ($this->saca($valor))
+      return $contaDestino->deposita($valor);
+    return false;
+  }
+
+  public function exibeDados():void {
+    echo "Número: {$this->numero}<br/>";
+    echo "Dados do Titular:<br/>";
+    echo "{$this->titular->exibeDados()}";
+    echo "Saldo: {$this->saldo}<br/>";
+  }
+}
+;
 ?>
