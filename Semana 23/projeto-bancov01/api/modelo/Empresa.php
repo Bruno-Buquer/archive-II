@@ -76,7 +76,7 @@ require_once __DIR__ . '/Funcionario.php';
       }
     }
 
-    public function verificaEmpregadoNaEmpresa(Funcionario $empregado):void {
+    public function verificaEmpregadoNaEmpresa(Funcionario $empregado):void {//bool
       if(in_array($empregado, $this->empregados)) {
         echo "O empregado {$empregado->getNome()} faz parte da Empresa!<br/>";
         //return true;
