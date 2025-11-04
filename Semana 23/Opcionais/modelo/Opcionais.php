@@ -72,35 +72,49 @@
   class Casa {
     private string $cor;
     private Pessoa $proprietario;
-    private Porta $porta1;
-    private Porta $porta2;
+    private int $totalDePortas = 0;
+    private array $portas;
+    // private Porta $porta1;
+    // private Porta $porta2;
 
     public function __construct(string $cor, Pessoa $proprietario) {
       $this->cor = $cor;
       $this->proprietario = $proprietario;
+      $this->portas = array();
     }
 
     public function pinta(string $cor):void {
       $this->cor = $cor;
     }
 
-    public function setPortas(Porta $porta1, Porta $porta2):void {
-      $this->porta1 = $porta1;
-      $this->porta2 = $porta2;
+    // public function setPortas(Porta $porta1, Porta $porta2):void {
+    //   $this->porta1 = $porta1;
+    //   $this->porta2 = $porta2;
+    // }
+
+    public function adicionaPorta(Porta $p):void {
+      Array_push($this->portas, $p);
+      $this->totalDePortas++;
     }
 
     public function quantasPortasEstaoAbertas():int {
       $abertas = 0;
-      if ($this->porta1->estaAberta()) $abertas++;
-      if ($this->porta2->estaAberta()) $abertas++;
+      // if ($this->porta1->estaAberta()) $abertas++;
+      // if ($this->porta2->estaAberta()) $abertas++;
+      foreach($this->portas as $porta) 
+        if($porta->estaAberta()) $abertas++;
       return $abertas;
+    }
+
+    public function getTotalDePortas():int {
+      return $this->totalDePortas;
     }
 
     public function exibeDados():void {
       echo "<h3>Casa</h3>";
       echo "Cor da casa: {$this->cor}<br/>";
       echo "Proprietário: {$this->proprietario->getNome()}<br/>";
-      echo "Portas abertas: " . $this->quantasPortasEstaoAbertas() . "<br/><br/>";
+      echo "Portas abertas: " . $this->quantasPortasEstaoAbertas() . " de um total de " . $this->getTotalDePortas()  ."<br/><br/>";
     }
   }
 ?>
