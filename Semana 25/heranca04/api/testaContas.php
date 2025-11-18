@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once('autoload.php');
+
 use cefet\banco\modelo\Conta;
 use cefet\banco\modelo\ContaCorrente;
 use cefet\banco\modelo\ContaPoupanca;
