@@ -1,0 +1,24 @@
+{
+    "name": "cefet/projetobase",
+    "description": "Projeto de CRUD completo com arquitetura MVC, API REST rústica, URLs amigáveis etc",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "": [
+                "src/",
+
+                "src/controller/",
+                "src/exception/",
+                "src/model/",
+                "src/rotas/"
+            ]
+        }
+    },
+    "authors": [
+        {
+            "name": "Rafael Guimarães Rodrigues",
+            "email": "rgrnf74@gmail.com"
+        }
+    ],
+    "require": {}
+}
